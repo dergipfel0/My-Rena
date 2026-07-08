@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DO YOU LOVE ME?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES --- */
+      :root {
+    --yes-color: #ff4d6d;       /* Merah mawar cerah untuk tombol YES */
+    --yes-light: #fff0f3;       /* Background pink super lembut */
+    --bg-pink: #ffb3c1;         /* Corak pink romantis */
+    --bg-purple: #e0aaff;       /* Corak ungu pastel romantis */
+    --bg-blue: #c8b6ff;         /* Corak ungu kebiruan lembut */
+    --bg-yellow: #ffd6ff;       /* Corak pink kekuningan hangat */
+    --text-dark: #4a1525;       /* Cokelat kemerahan gelap (lebih lembut dari hitam) */
+}
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif; 
+            min-height: 100vh;
+            overflow-y: auto; /* Mengaktifkan scroll vertikal */
+            position: relative;                      
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, var(--bg-pink), var(--bg-purple), var(--bg-blue), var(--bg-yellow));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.6;
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- MAIN CARD --- */
+       .card {
+    background: rgba(255, 255, 255, 0.92); /* Sedikit transparan agar background animasi mengintip lembut */
+    border-radius: 30px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255, 77, 109, 0.15); /* Shadow pink lembut */
+    max-width: 400px;
+    width: 100%;
+    border: 2px solid rgba(255, 179, 193, 0.5); /* Border pink tipis yang elegan */
+    
+    /* Pastikan kode tengah layar ini tetap ada */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 85vh;    /* Batasi tinggi kartu maksimal 85% dari tinggi layar */
+    overflow-y: auto;    /* Jika konten kepanjangan, kartu otomatis bisa di-scroll ke bawah */
+    
+
+}
+
+        /* --- CAT GIF --- */
+        .cat-gif {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- HEADING --- */
+        h1 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .sub-text {
+            color: #636e72;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* --- DECORATIVE EMOJIS --- */
+        .decor {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: bounce 1s infinite;
+        }
+
+        /* --- BUTTON YES --- */
+        .btn-yes {
+            background: linear-gradient(135deg, var(--yes-color), #c2185b);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.4);
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+         /* --- BUTTON YES --- */
+        .yes-btn.grow-1, .yes-btn.grow-2, .yes-btn.grow-3, .yes-btn.grow-4, .yes-btn.grow-5 {
+            background: linear-gradient(135deg, var(--yes-color), #c2185b);
+            color: white;
+            border: none;
+            border-radius: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.4);
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+         .yes-btn.grow-1, .yes-btn.grow-2, .yes-btn.grow-3, .yes-btn.grow-4, .yes-btn.grow-5:active {
+            transform: scale(0.95);
+        }
+
+        /* YES button sizes */
+        #btnYes, .yes-btn {
+            width: 120px;
+            height: 120px;
+            font-size: 1.5rem;
+            border-radius: 50%;
+        }
+
+        .yes-btn.grow-1 { width: 140px; height: 140px; font-size: 2rem;}
+        .yes-btn.grow-2 { width: 170px; height: 170px; font-size: 3rem;}
+        .yes-btn.grow-3 { width: 200px; height: 200px; font-size: 4rem;}
+        .yes-btn.grow-4 { width: 240px; height: 240px; font-size: 5rem;}
+        .yes-btn.grow-5 { 
+            width: 90%; 
+            height: 150px; 
+            font-size: 2rem; 
+            border-radius: 180px;
+        }
+
+        /* --- BUTTON NO / OTHER BUTTONS --- */
+        .btn-no {
+            background: white;
+            color: #ff758f;             /* Teks pink romantis */
+            border: 2px solid #ffccd5;  /* Border pink muda */
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .btn-no:hover {
+            border-color: var(--yes-color);
+            color: white;
+            background: var(--yes-color); /* Berubah jadi pink penuh saat di-hover */
+        }
+
+        .btn-no:active {
+            transform: scale(0.95);
+        }
+
+        
+
+        /* --- BUTTON WRAPPER --- */
+        .button-wrapper {
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* --- PAGES --- */
+        .page {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* JADIKAN SEPERTI INI: */
+        .page.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* --- FINAL PAGE --- */
+        .final-page .card {
+            background: linear-gradient(135deg, #fff0f6, #fce4ec);
+            border: 3px solid var(--yes-color);
+        }
+
+        .final-page h1 {
+            color: var(--yes-color);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .final-page h2 {
+            color: #ad1457;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .final-gif {
+            width: 220px;
+            height: 220px;
+            border-radius: 25px;
+            margin: 15px 0;
+        }
+
+        .love-note {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #636e72;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes cardPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(233, 30, 99, 0.4); }
+            50% { box-shadow: 0 10px 50px rgba(233, 30, 99, 0.6); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung pemutar musik.
+    </audio>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="container">
+
+        <!-- STEP 0: INITIAL -->
+        <div class="page show" id="step0">
+            <div class="card">
+                <span class="decor">😻💕</span>
+                <div class="tenor-gif-embed" data-postid="6599544601435574708" data-share-method="host" data-aspect-ratio="1.21212" data-width="100%"><a href="https://tenor.com/view/moimoi-gif-6599544601435574708">Moimoi Sticker</a>from <a href="https://tenor.com/search/moimoi-stickers">Moimoi Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                <h1>DO YOU<br>LOVE ME?</h1>
+                <p class="sub-text">Setelah klik tunggu 3 detik yaa cantik..😸</p>
+                <div class="button-wrapper">
+                    <button class="btn-yes" id="btnYes" onclick="peringatanYes()">YES</button>
+                    <button class="btn-no" onclick="showStep1()">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="page" id="step1">
+            <div class="card">
+                <span class="decor">😾😾</span>
+                <div  
+                
+            <div class="tenor-gif-embed" data-postid="17864040699120252662" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/vuvanhieu157309-gif-17864040699120252662">Vuvanhieu157309 GIF</a>from <a href="https://tenor.com/search/vuvanhieu157309-gifs">Vuvanhieu157309 GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                <h1>Emang iya rena beneran ga sayang?</h1>
+                <p class="sub-text">Jangan diklik NO dong cmtip <br><br>
+    Aku cuma mau bilang makasih yaa, karena kehadiran kamu itu bikin hari-hari aku yang tadinya biasa aja, 
+    <b>and now, I'm so happy because of you!</b> 🥰</p>
+                <div class="button-wrapper">
+                    <button class="yes-btn grow-1">YES</button>
+                    <button class="btn-no" onclick="showStep2()">NO!!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="page" id="step2">
+            <div class="card">
+                <span class="decor">😿😿</span>
+                <div class="tenor-gif-embed" data-postid="18194594950367130389" data-share-method="host" data-aspect-ratio="1.08734" data-width="100%"><a href="https://tenor.com/view/capoo-why-gif-18194594950367130389">Capoo Why GIF</a>from <a href="https://tenor.com/search/capoo-gifs">Capoo GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+               <h2>Tega banget sih klik NO lagi! 🥺</h2 
+               <p class="sub-text">Padahal aku mau bilang terima kasih banyak udah selalu jadi orang 
+    yang paling bisa bikin aku senyum tiap hari, bahkan lewat hal-hal kecil yang kamu lakukan.</p>
+                <div class="button-wrapper">
+                    <button class="yes-btn grow-2">YES</button>
+                    <button class="btn-no" onclick="showStep3()">NO!!</button>
+                </div>
+            </div>
+        </div>
+
+             <!-- STEP 3 -->
+        <div class="page" id="step3">
+            <div class="card">
+                <span class="decor">😿🥺</span>
+                 <div class="tenor-gif-embed" data-postid="14528055" data-share-method="host" data-aspect-ratio="1.28" data-width="100%"><a href="https://tenor.com/view/sad-blue-gif-14528055">Sad Blue GIF</a>from <a href="https://tenor.com/search/sad-gifs">Sad GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                              <h1>Jangan klik NO lagi, nanti aku makin sedih!</h1>
+                <p class="sub-text">Makasih ya renaa karena selalu ada di saat aku butuh, 
+    dan kasih aku kebahagiaan yang gak pernah aku dapetin dari orang lain sebelumnya. 🧸</p>
+                <div class="button-wrapper">
+                    <button class="yes-btn grow-3" >YES</button>
+                    <button class="btn-no" onclick="showStep4()">NO!!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="page" id="step4">
+            <div class="card">
+                <span class="decor">😼😤</span>
+                <div class="tenor-gif-embed" data-postid="6580284926943154008" data-share-method="host" data-aspect-ratio="1.29231" data-width="100%"><a href="https://tenor.com/view/bugcat-capoo-gif-6580284926943154008">Bugcat Capoo Sticker</a>from <a href="https://tenor.com/search/bugcat-stickers">Bugcat Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                <h1>Ini peringatan terakhir loh ya rena!</h1>
+                <p class="sub-text"> Kalo kamu pilih NO lagi, aku bakal ngambek seminggu! 😂 <br><br>
+    Tapi bneran deh, makasih banyak ya cmtip udah jadi alasan terbaik aku 
+    buat semangat ngejalanin hari-hari.<b> I'm so lucky to have met you. 🌟</b></p>
+                <div class="button-wrapper">
+                    <button class="yes-btn grow-4" >YES</button>
+                    <button class="btn-no" onclick="showStep5()">NO!!</button>
+                </div>
+            </div>
+        </div>
+
+           <!-- STEP 5 -->
+        <div class="page" id="step5">
+            <div class="card">
+                <span class="decor">😻😼</span>
+               <div class="tenor-gif-embed" data-postid="10414935075038104764" data-share-method="host" data-aspect-ratio="1.33155" data-width="100%"><a href="https://tenor.com/view/rexx-gif-10414935075038104764">Rexx GIF</a>from <a href="https://tenor.com/search/rexx-gifs">Rexx GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                <h1>LAST CHANCE!</h1>
+                <p class="sub-text">Udah gak ada pilihan lain, pokoknya makasih buat semua tawa, bahagia, dan kenyamanan 
+    yang kamu kasih ke aku setiap detiknya. Sekarang, gak boleh nolak lagi ya! <br><br>
+    Pilih YES aja yuk~ 💕</p>
+                <div class="button-wrapper">
+                    <button class="yes-btn grow-5" onclick="goToFinal()">YESS!! 💕</button>
+                    <p style="margin-top:100px; color:#999;">(Emang ada pilihan NO? wkwkw😂)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL PAGE -->
+        <div class="page final-page" id="finalPage">
+            <div class="card">
+                <span class="decor">😍💖🎉</span>
+                <div class="tenor-gif-embed" data-postid="18086134449432593647" data-share-method="host" data-aspect-ratio="1.36066" data-width="100%"><a href="https://tenor.com/view/bugcat-capoo-bugcat-capoo-and-tutu-love-kiss-smooch-gif-18086134449432593647">Bugcat Capoo Bugcat Capoo And Tutu GIF</a>from <a href="https://tenor.com/search/bugcat+capoo-gifs">Bugcat Capoo GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+                <h1>YEYYY!! AKU TAHU<br>KAMU BAKAL<br>PILIH YES! 🥰</h1>
+                <h2>THANK YOU FOR<br>EVERYTHING! 💕</h2>
+                <div class="love-note">
+                🐱 Makasih yaa udah klik YES! <br>
+                🐱 Aku beneran ngerasa kalau <b>I'm so lucky to have met you</b>. Ketemu kamu itu hal terbaik yang pernah terjadi di hidup aku. <br>
+                🐱 Makasih banyak udah selalu ada, selalu support aku, mengerti aku dan selalu bikin aku bahagia setiap hari tanpa absen. wofyuu... 🤗
+                </div>
+                <button class="btn-no" style="margin-top:20px; background:var(--yes-color); color:white; border:none;" onclick="resetGame()">Mulai Lagi 🔄</button>
+            </div>
+        </div>
+
+    </div>
+
+
+<script>
+        const audio = document.getElementById('bgMusic');
+
+        // Fungsi pembantu untuk memutar musik pada interaksi pertama
+        function playMusic() {
+            if (audio.paused) {
+                audio.play().catch(err => console.log("Audio play diblokir oleh browser:", err));
+            }
+        }
+
+        function peringatanYes() {
+            
+        // Memunculkan pop up/peringatan di browser
+        alert("emang eak? ga boleh klik YES dulu wle :p");
+    }
+
+        // Create floating hearts background
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            const hearts = ['❤️', '💕', '💗', '💖', '🐱', '✨'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        function hideAllPages() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('show');
+            });
+        }
+
+        function showStep1() { playMusic();hideAllPages(); document.getElementById('step1').classList.add('show'); }
+        function showStep2() { hideAllPages(); document.getElementById('step2').classList.add('show'); }
+        function showStep3() { hideAllPages(); document.getElementById('step3').classList.add('show'); }
+        function showStep4() { hideAllPages(); document.getElementById('step4').classList.add('show'); }
+        function showStep5() { hideAllPages(); document.getElementById('step5').classList.add('show'); }
+
+        function goToFinal() {
+            hideAllPages();
+            document.getElementById('finalPage').classList.add('show');
+            // Stop floating hearts animation
+            document.getElementById('hearts').style.display = 'none';
+        }
+
+        function resetGame() {
+            location.reload();
+        }
+    </script>
+
+</body>
+</html>
